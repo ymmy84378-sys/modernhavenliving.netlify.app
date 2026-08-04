@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Modern Haven Living | Luxury Home Organization & Smart Lifestyle</title>
+    <meta name="description" content="Discover premium home organization products, smart technology, and minimalist living solutions curated for modern lifestyles. Create a beautiful, organized home with our expert reviews and recommendations.">
+    <meta name="keywords" content="home organization, minimalist home, kitchen storage, smart home gadgets, luxury home decor">
+    <meta name="author" content="Modern Haven Living">
+    
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Modern Haven Living | Luxury Home Organization">
+    <meta property="og:description" content="Premium home organization products, smart technology, and minimalist living solutions.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200">
+    <meta property="og:url" content="https://modernhavenliving.com">
+    <meta property="og:site_name" content="Modern Haven Living">
+    
+    <!-- Pinterest Specific Metadata -->
+    <meta name="p:domain_verify" content="your_pinterest_verification_code_here">
+    <meta property="article:publisher" content="https://www.pinterest.com/modernhavenliving">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://modernhavenliving.com">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Playfair Display for Headings, Poppins for Body -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons (Lighter, elegant icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Config for Custom Colors and Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            white: '#FFFFFF',
+                            beige: '#F5F5F0',
+                            champagne: '#D4AF37', // Gold accent
+                            charcoal: '#2C302E', // Soft black for text
+                            gray: '#E8E8E8',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 10px 30px -10px rgba(0, 0, 0, 0.05)',
+                        'premium-hover': '0 20px 40px -15px rgba(0, 0, 0, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Animations and Specific Overrides -->
+    <style>
+        body {
+            color: #2C302E;
+            background-color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .champagne-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+
+        .btn-primary {
+            @apply inline-flex items-center justify-center px-8 py-3 bg-brand-champagne text-white font-medium tracking-wide transition-all duration-300 hover:bg-[#B8962A] rounded-full hover:shadow-premium;
+        }
+        
+        .btn-outline-white {
+            @apply inline-flex items-center justify-center px-8 py-3 border-2 border-white text-white font-medium tracking-wide transition-all duration-300 hover:bg-white hover:text-brand-charcoal rounded-full;
+        }
+        
+        .btn-secondary {
+            @apply inline-flex items-center justify-center px-8 py-3 border border-brand-charcoal text-brand-charcoal font-medium tracking-wide transition-all duration-300 hover:bg-brand-charcoal hover:text-brand-white rounded-md;
+        }
+
+        .btn-amazon {
+            @apply inline-flex items-center justify-center w-full px-6 py-3 bg-[#FF9900] text-black font-semibold tracking-wide transition-all duration-300 hover:bg-[#E38900] rounded-md shadow-md;
+        }
+
+        .nav-link {
+            @apply relative text-brand-charcoal hover:text-brand-champagne transition-colors duration-200 text-sm font-medium tracking-wider uppercase;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: #D4AF37;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Hide sections by default for SPA routing */
+        .page-section {
+            display: none;
+        }
+        
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* Pinterest Save Button Overlay */
+        .pin-overlay {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .group:hover .pin-overlay {
+            opacity: 1;
+        }
+        
+        /* Pro/Con lists */
+        .pro-list li::before { content: "✓ "; color: #10B981; font-weight: bold; }
+        .con-list li::before { content: "✗ "; color: #EF4444; font-weight: bold; }
+
+        /* Article Styling */
+        .article-content h2 { @apply text-3xl font-serif font-bold text-brand-charcoal mt-12 mb-6 scroll-mt-24; }
+        .article-content h3 { @apply text-2xl font-serif font-bold text-brand-charcoal mt-8 mb-4; }
+        .article-content p { @apply text-gray-700 leading-relaxed mb-6 text-lg; }
+        .article-content ul { @apply list-disc list-inside mb-6 text-gray-700 space-y-2 text-lg ml-4; }
+        .article-content ol { @apply list-decimal list-inside mb-6 text-gray-700 space-y-2 text-lg ml-4; }
+        .article-content blockquote { @apply border-l-4 border-brand-champagne pl-6 py-2 my-8 text-xl font-serif italic text-gray-600 bg-gray-50; }
+        
+        .toc-link { @apply block text-sm text-gray-600 hover:text-brand-champagne mb-3 transition-colors; }
+    </style>
+
+    <!-- JSON-LD Schemas -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Modern Haven Living",
+      "url": "https://modernhavenliving.com",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://modernhavenliving.com/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Modern Haven Living",
+      "url": "https://modernhavenliving.com",
+      "logo": "https://placehold.co/400x100/ffffff/2c302e?text=MODERN+HAVEN",
+      "description": "Premium home organization products, smart technology, and minimalist living solutions."
+    }
+    </script>
+</head>
+<body class="font-sans antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+    <!-- Mobile Sticky Shop Button -->
+    <div class="md:hidden fixed bottom-4 left-4 right-4 z-50 transition-transform duration-300">
+        <button onclick="window.open('https://www.amazon.com/hz/wishlist/ls/35NR03MFXN823?ref_=wl_share&tag=finalmodenhaven.netlify.app-20', '_blank')" class="w-full bg-brand-champagne text-white font-bold py-3.5 rounded-full shadow-[0_10px_25px_rgba(212,175,55,0.4)] border border-white/30 flex items-center justify-center gap-2 text-lg">
+            <i class="ph-fill ph-shopping-bag text-2xl"></i> Shop Premium Picks
+        </button>
+    </div>
+
+    <!-- Global Affiliate Disclaimer Banner -->
+    <div class="bg-brand-beige text-xs text-center py-2 text-brand-charcoal/80 border-b border-gray-200">
+        <div class="container mx-auto px-4">
+            <em>Modern Haven Living is reader-supported. When you buy through links on our site, we may earn an affiliate commission.</em>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 transition-all duration-300" id="main-header">
+        <div class="container mx-auto px-6 lg:px-12 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" onclick="navigateTo('home'); return false;" class="flex items-center gap-2 group">
+                    <span class="font-serif text-2xl font-bold tracking-tight text-brand-charcoal">
+                        MODERN <span class="text-brand-champagne italic font-normal group-hover:text-brand-charcoal transition-colors">Haven</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" onclick="navigateTo('home'); return false;" class="nav-link active" data-nav="home">Home</a>
+                    <a href="#" onclick="navigateTo('about'); return false;" class="nav-link" data-nav="about">About Us</a>
+                    <a href="#" onclick="navigateTo('categories'); return false;" class="nav-link" data-nav="categories">Collections</a>
+                    <a href="#" onclick="navigateTo('reviews'); return false;" class="nav-link" data-nav="reviews">Reviews</a>
+                    <a href="#" onclick="navigateTo('comparisons'); return false;" class="nav-link" data-nav="comparisons">Comparisons</a>
+                    <a href="#" onclick="navigateTo('blog'); return false;" class="nav-link" data-nav="blog">Journal</a>
+                    <a href="#" onclick="navigateTo('wishlists'); return false;" class="nav-link text-brand-champagne font-bold" data-nav="wishlists">Shop Amazon</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-brand-charcoal p-2" id="mobile-menu-btn" aria-label="Menu">
+                    <i class="ph ph-list text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Dropdown -->
+        <div class="md:hidden hidden bg-white border-t border-gray-100 absolute w-full shadow-lg" id="mobile-menu">
+            <div class="px-6 py-4 flex flex-col space-y-4">
+                <a href="#" onclick="navigateTo('home'); toggleMobileMenu(); return false;" class="text-brand-charcoal font-medium uppercase tracking-wide text-sm border-b border-gray-50 pb-2">Home</a>
+                <a href="#" onclick="navigateTo('about'); toggleMobileMenu(); return false;" class="text-brand-charcoal font-medium uppercase tracking-wide text-sm border-b border-gray-50 pb-2">About Us</a>
+                <a href="#" onclick="navigateTo('categories'); toggleMobileMenu(); return false;" class="text-brand-charcoal font-medium uppercase tracking-wide text-sm border-b border-gray-50 pb-2">Collections</a>
+                <a href="#" onclick="navigateTo('reviews'); toggleMobileMenu(); return false;" class="text-brand-charcoal font-medium uppercase tracking-wide text-sm border-b border-gray-50 pb-2">Reviews</a>
+                <a href="#" onclick="navigateTo('comparisons'); toggleMobileMenu(); return false;" class="text-brand-charcoal font-medium uppercase tracking-wide text-sm border-b border-gray-50 pb-2">Comparisons</a>
+                <a href="#" onclick="navigateTo('blog'); toggleMobileMenu(); return false;" class="text-brand-charcoal font-medium uppercase tracking-wide text-sm border-b border-gray-50 pb-2">Journal</a>
+                <a href="#" onclick="navigateTo('wishlists'); toggleMobileMenu(); return false;" class="text-brand-champagne font-bold uppercase tracking-wide text-sm pb-2">Shop Amazon</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area (SPA routing target) -->
+    <main class="flex-grow">
+        
+        <!-- ==================== HOME PAGE ==================== -->
+        <section id="page-home" class="page-section active">
+            
+            <!-- Hero Section -->
+            <div class="relative bg-brand-charcoal overflow-hidden min-h-[85vh] flex items-center">
+                <div class="absolute inset-0 z-0">
+                    <!-- Premium Home Organization Image -->
+                    <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&q=80&w=2000" alt="Organized modern kitchen pantry with elegant glass storage containers" title="Luxury Kitchen Organization Ideas" class="w-full h-full object-cover" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div>
+                </div>
+                
+                <div class="container mx-auto px-6 lg:px-12 py-24 lg:py-32 relative z-10 flex flex-col items-start w-full">
+                    <div class="lg:w-2/3 fade-in">
+                        <span class="text-brand-champagne font-semibold tracking-widest uppercase text-sm mb-4 block">Welcome to Modern Haven</span>
+                        <h1 class="font-serif text-5xl lg:text-7xl font-bold text-white leading-tight mb-6">
+                            Create A Beautiful, <br/>
+                            <span class="italic text-brand-champagne">Organized</span> Home
+                        </h1>
+                        <p class="text-lg text-gray-200 mb-10 max-w-xl font-light leading-relaxed">
+                            Premium home organization products, smart technology, and minimalist living solutions curated for modern lifestyles. Elevate your everyday space.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="window.open('https://www.amazon.com/hz/wishlist/ls/35NR03MFXN823?ref_=wl_share&tag=finalmodenhaven.netlify.app-20', '_blank')" class="btn-primary shadow-[0_10px_25px_rgba(212,175,55,0.4)]">Shop Premium Picks</button>
+                            <button onclick="navigateTo('categories')" class="btn-outline-white">Explore Collections</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Categories (Cards) -->
+            <div class="py-24 bg-white">
+                <div class="container mx-auto px-6 lg:px-12">
+                    <div class="text-center mb-16 fade-in">
+                        <h2 class="font-serif text-4xl font-bold text-brand-charcoal mb-4">Curated Spaces</h2>
+                        <div class="w-24 h-1 bg-brand-champagne mx-auto mb-6"></div>
+                        <p class="text-gray-600 max-w-2xl mx-auto">Discover our hand-picked selections designed to bring order, beauty, and smart functionality to every room.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="category-cards-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Premium Products -->
+            <div class="py-24 bg-brand-beige" id="home-featured-products">
+                <div class="container mx-auto px-6 lg:px-12">
+                    <div class="flex justify-between items-end mb-12 fade-in">
+                        <div>
+                            <h2 class="font-serif text-4xl font-bold text-brand-charcoal mb-2">Editor's Choice</h2>
+                            <p class="text-gray-600">The most highly rated premium essentials for your home.</p>
+                        </div>
+                        <button onclick="navigateTo('reviews')" class="hidden md:inline-flex items-center text-brand-charcoal font-medium hover:text-brand-champagne transition group">
+                            View All <i class="ph ph-arrow-right ml-2 transform group-hover:translate-x-1 transition"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10" id="featured-products-container">
+                        <!-- Populated by JS -->
+                    </div>
+                    
+                    <div class="mt-12 text-center md:hidden">
+                         <button onclick="navigateTo('reviews')" class="btn-secondary w-full">View All Editor's Picks</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Latest Articles -->
+            <div class="py-24 bg-white border-t border-gray-100">
+                 <div class="container mx-auto px-6 lg:px-12">
+                    <div class="text-center mb-16 fade-in">
+                        <h2 class="font-serif text-4xl font-bold text-brand-charcoal mb-4">Modern Haven Journal</h2>
+                        <div class="w-24 h-1 bg-brand-champagne mx-auto mb-6"></div>
+                        <p class="text-gray-600 max-w-2xl mx-auto">Expert advice, design inspiration, and organization guides for the modern minimalist.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="latest-blogs-container">
+                        <!-- Populated by JS -->
+                    </div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- ==================== CATEGORIES PAGE ==================== -->
+        <section id="page-categories" class="page-section">
+            <div class="bg-brand-charcoal text-white py-20 text-center">
+                <h1 class="font-serif text-5xl font-bold mb-4">Shop By Space</h1>
+                <p class="text-brand-gray font-light max-w-2xl mx-auto">Curated collections of premium products tailored for specific areas of your home.</p>
+            </div>
+            <div class="container mx-auto px-6 lg:px-12 py-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12" id="full-categories-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PRODUCT REVIEWS LISTING ==================== -->
+        <section id="page-reviews" class="page-section">
+             <div class="bg-brand-beige py-16 border-b border-gray-200">
+                <div class="container mx-auto px-6 lg:px-12">
+                    <h1 class="font-serif text-4xl lg:text-5xl font-bold text-brand-charcoal mb-4">In-Depth Reviews</h1>
+                    <p class="text-gray-600 max-w-3xl">We rigorously test and analyze premium home products to help you make informed decisions for your aesthetic space.</p>
+                </div>
+            </div>
+            <div class="container mx-auto px-6 lg:px-12 py-16">
+                <div class="space-y-16" id="reviews-list-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SINGLE PRODUCT REVIEW TEMPLATE ==================== -->
+        <section id="page-single-review" class="page-section">
+            <!-- Content populated dynamically by JS based on selected product -->
+            <div id="single-review-content"></div>
+        </section>
+
+        <!-- ==================== COMPARISONS LISTING ==================== -->
+        <section id="page-comparisons" class="page-section">
+            <div class="bg-brand-beige py-16 border-b border-gray-200">
+                <div class="container mx-auto px-6 lg:px-12 text-center">
+                    <h1 class="font-serif text-4xl lg:text-5xl font-bold text-brand-charcoal mb-4">Product Comparisons</h1>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Find the absolute best product for your specific needs with our detailed head-to-head premium buying guides.</p>
+                </div>
+            </div>
+            <div class="container mx-auto px-6 lg:px-12 py-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10" id="comparisons-list-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SINGLE COMPARISON ==================== -->
+        <section id="page-single-comparison" class="page-section bg-gray-50">
+            <div id="single-comparison-content">
+                <!-- Content populated dynamically by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT US ==================== -->
+        <section id="page-about" class="page-section bg-white">
+            <div class="container mx-auto px-6 lg:px-12 py-16 lg:py-24 max-w-5xl">
+                <div class="text-center mb-16 fade-in">
+                    <span class="text-brand-champagne font-bold tracking-widest uppercase text-sm mb-4 block">Our Story</span>
+                    <h1 class="font-serif text-4xl lg:text-5xl font-bold text-brand-charcoal mb-6">Elevating Everyday Living</h1>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">Modern Haven Living is a premium home lifestyle brand dedicated to helping people create beautiful, organized, and smarter homes. We research and curate modern home organization products, smart technology, and minimalist living solutions to inspire comfortable and stylish lifestyles.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20 fade-in stagger-1">
+                    <div class="bg-brand-beige p-10 rounded-3xl shadow-sm">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-6 shadow-sm"><i class="ph-fill ph-target text-brand-champagne text-2xl"></i></div>
+                        <h3 class="font-serif text-2xl font-bold text-brand-charcoal mb-4">Our Mission</h3>
+                        <p class="text-gray-700 leading-relaxed">To simplify the process of creating a beautiful, highly functional home. We believe that an organized, thoughtfully designed space fundamentally improves mental clarity, reduces stress, and elevates your daily routines.</p>
+                    </div>
+                    <div class="bg-brand-charcoal p-10 rounded-3xl text-white shadow-premium">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mb-6"><i class="ph-fill ph-eye text-brand-champagne text-2xl"></i></div>
+                        <h3 class="font-serif text-2xl font-bold text-brand-champagne mb-4">Our Vision</h3>
+                        <p class="text-gray-300 leading-relaxed">To be the ultimate authority and trusted destination for modern homeowners seeking the perfect balance between luxury aesthetics, intelligent technology, and sustainable minimalist living.</p>
+                    </div>
+                </div>
+
+                <div class="mb-20 fade-in stagger-2 relative group">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=2000" alt="Luxury modern home interior representing organized minimalist living" class="w-full h-[50vh] md:h-[60vh] object-cover rounded-3xl shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent rounded-3xl pointer-events-none"></div>
+                </div>
+
+                <div class="space-y-16 fade-in stagger-3">
+                    <div class="flex flex-col md:flex-row gap-12 items-center">
+                        <div class="md:w-1/2">
+                            <h3 class="font-serif text-3xl font-bold text-brand-charcoal mb-4">Why We Created Modern Haven Living</h3>
+                            <p class="text-gray-700 leading-relaxed mb-4">In a world full of clutter and endless product choices, finding items that actually enhance your home can be overwhelming. We started Modern Haven Living because we saw a massive need for a curated, trusted guide that filters out the noise and only presents the absolute best.</p>
+                            <p class="text-gray-700 leading-relaxed">We aim to bridge the gap between high-end interior design and practical, everyday living.</p>
+                        </div>
+                        <div class="md:w-1/2 bg-gray-50 p-10 rounded-3xl border border-gray-100 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 p-6 opacity-5"><i class="ph-fill ph-shield-check text-9xl text-brand-charcoal"></i></div>
+                            <h3 class="font-serif text-2xl font-bold text-brand-charcoal mb-4 relative z-10">Our Commitment To Quality</h3>
+                            <p class="text-gray-700 leading-relaxed relative z-10">We don't just recommend any product. Every item featured on our site undergoes rigorous evaluation for durability, aesthetic appeal, functionality, and value. If it doesn't meet our high standards for a luxury, modern lifestyle, it simply doesn't make the cut.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-champagne/10 p-10 lg:p-16 rounded-3xl text-center border border-brand-champagne/30 shadow-sm">
+                        <h3 class="font-serif text-3xl font-bold text-brand-charcoal mb-4">Helping Customers Create Better Living Spaces</h3>
+                        <p class="text-gray-700 leading-relaxed max-w-3xl mx-auto mb-8">Our expert team spends countless hours analyzing market trends, evaluating smart technology, and comparing storage solutions to build our comprehensive guides. We do the heavy lifting so you can confidently transform your house into a beautiful, highly functional haven.</p>
+                        <div class="flex justify-center gap-4 flex-wrap">
+                            <button onclick="navigateTo('categories')" class="btn-primary">Explore Collections</button>
+                            <button onclick="navigateTo('comparisons')" class="btn-secondary bg-white">View Buying Guides</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BLOG LISTING ==================== -->
+        <section id="page-blog" class="page-section">
+            <div class="bg-white py-16 border-b border-gray-200">
+                <div class="container mx-auto px-6 lg:px-12">
+                    <h1 class="font-serif text-4xl lg:text-5xl font-bold text-brand-charcoal mb-4">Modern Haven Journal</h1>
+                    <p class="text-gray-600 max-w-2xl">Dive deep into ideas, guides, and inspiration for creating a minimalist, beautifully organized luxury home.</p>
+                </div>
+            </div>
+            <div class="container mx-auto px-6 lg:px-12 py-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10" id="full-blog-list-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SINGLE BLOG POST ==================== -->
+        <section id="page-single-blog" class="page-section bg-white">
+            <div id="single-blog-content">
+                <!-- Content populated dynamically by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== AMAZON WISHLISTS ==================== -->
+        <section id="page-wishlists" class="page-section">
+            <div class="relative bg-brand-charcoal text-white py-24 overflow-hidden">
+                <div class="absolute right-0 top-0 opacity-10">
+                    <i class="ph-fill ph-amazon-logo text-9xl"></i>
+                </div>
+                <div class="container mx-auto px-6 lg:px-12 relative z-10 text-center">
+                    <span class="text-brand-champagne font-bold tracking-widest uppercase text-sm mb-4 block">Curated Storefronts</span>
+                    <h1 class="font-serif text-4xl lg:text-5xl font-bold mb-6">Shop Our Amazon Collections</h1>
+                    <p class="text-brand-gray font-light max-w-2xl mx-auto mb-8">We've organized all our favorite, highly-rated premium home finds into convenient Amazon Idea Lists. Browse by room and upgrade your space.</p>
+                </div>
+            </div>
+            <div class="container mx-auto px-6 lg:px-12 py-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="wishlists-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-charcoal text-brand-white pt-20 pb-10">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div class="col-span-1 lg:col-span-1">
+                    <a href="#" onclick="navigateTo('home'); return false;" class="inline-block mb-6">
+                        <span class="font-serif text-2xl font-bold tracking-tight text-white">
+                            MODERN <span class="text-brand-champagne italic font-normal">Haven</span>
+                        </span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Elevating everyday living through premium home organization, smart technology, and minimalist design inspiration.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://pinterest.com/modernhavenliving" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#E60023] hover:text-white transition-colors" aria-label="Pinterest">
+                            <i class="ph-fill ph-pinterest-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-champagne transition-colors" aria-label="Instagram">
+                            <i class="ph ph-instagram-logo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold mb-6 text-brand-champagne">Explore</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" onclick="navigateTo('home'); return false;" class="text-gray-400 hover:text-white transition text-sm">Home</a></li>
+                        <li><a href="#" onclick="navigateTo('about'); return false;" class="text-gray-400 hover:text-white transition text-sm">About Us</a></li>
+                        <li><a href="#" onclick="navigateTo('reviews'); return false;" class="text-gray-400 hover:text-white transition text-sm">Product Reviews</a></li>
+                        <li><a href="#" onclick="navigateTo('comparisons'); return false;" class="text-gray-400 hover:text-white transition text-sm">Comparisons</a></li>
+                        <li><a href="#" onclick="navigateTo('blog'); return false;" class="text-gray-400 hover:text-white transition text-sm">The Journal</a></li>
+                        <li><a href="#" onclick="navigateTo('wishlists'); return false;" class="text-gray-400 hover:text-white transition text-sm">Shop Amazon Lists</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold mb-6 text-brand-champagne">Categories</h4>
+                    <ul class="space-y-3" id="footer-categories">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-serif text-lg font-semibold mb-6 text-brand-champagne">The Minimalist Weekly</h4>
+                    <p class="text-gray-400 text-sm mb-4">Join our newsletter for exclusive organization tips and premium product deals.</p>
+                    <form class="flex flex-col space-y-3" onsubmit="event.preventDefault(); alert('Subscribed to newsletter!');">
+                        <input type="email" placeholder="Email Address" required class="bg-white/5 border border-white/10 px-4 py-2 rounded text-white text-sm focus:outline-none focus:border-brand-champagne placeholder-gray-500">
+                        <button type="submit" class="bg-brand-champagne text-brand-charcoal font-semibold py-2 rounded text-sm hover:bg-white transition-colors">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Legal & Copyright -->
+            <div class="border-t border-white/10 pt-8 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-xs">
+                    &copy; <span id="year"></span> Modern Haven Living. All rights reserved.
+                </p>
+                <div class="flex space-x-6 text-xs">
+                    <a href="#" class="text-gray-500 hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-white transition">Terms & Conditions</a>
+                    <a href="#" class="text-gray-500 hover:text-white transition">Affiliate Disclosure</a>
+                </div>
+            </div>
+            
+            <!-- Mandatory Affiliate Disclosure Footer -->
+            <div class="mt-8 text-xs text-gray-500 text-center border-t border-white/5 pt-6 max-w-4xl mx-auto leading-relaxed">
+                <p><strong>Affiliate Disclosure:</strong> Modern Haven Living is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. As an Amazon Associate, we earn from qualifying purchases. This means that if you click on a link and purchase an item, we may receive an affiliate commission at no extra cost to you.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Data and Logic -->
+    <script>
+        // --- DATA ---
+
+        const categories = [
+            { id: 'kitchen', name: 'Kitchen Organization', desc: 'Create a culinary sanctuary with aesthetic pantry storage and sleek drawer systems.', img: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=800', link: 'https://www.amazon.com/hz/wishlist/ls/BNA1U1LGA0HR?ref_=wl_share&tag=finalmodenhaven.netlify.app-20' },
+            { id: 'smart-home', name: 'Smart Home Gadgets', desc: 'Seamlessly integrate intelligent technology into your modern minimalist lifestyle.', img: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&q=80&w=800', link: 'https://www.amazon.com/hz/wishlist/ls/1MAF1QICQW4PG?ref_=wl_share&tag=finalmodenhaven.netlify.app-20' },
+            { id: 'office', name: 'Home Office Essentials', desc: 'Curate a productive, clutter-free workspace that inspires focus and creativity.', img: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=800', link: 'https://www.amazon.com/hz/wishlist/ls/35W5KLHHOFKMQ?ref_=wl_share&tag=finalmodenhaven.netlify.app-20' },
+            { id: 'closet', name: 'Closet Storage Solutions', desc: 'Transform your wardrobe into a boutique-like experience with premium organization.', img: 'https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&q=80&w=800', link: 'https://www.amazon.com/hz/wishlist/ls/263NOOMD6VC6U?ref_=wl_share&tag=finalmodenhaven.netlify.app-20' },
+            { id: 'bedroom', name: 'Bedroom Organization', desc: 'Cultivate calm and tranquility with space-saving, elegant bedroom solutions.', img: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&q=80&w=800', link: 'https://www.amazon.com/hz/wishlist/ls/1X49CUTIVS125?ref_=wl_share&tag=finalmodenhaven.netlify.app-20' }
+        ];
+
+        const products = [
+            // ... (keep existing products) ...
+        ];
+
+        const comparisons = [
+            {
+                id: 'best-pantry-containers',
+                title: 'Best Pantry Storage Containers For 2026',
+                description: 'We rigorously compared glass, plastic, and bamboo systems to find the ultimate premium pantry organization solution for modern homes.',
+                image: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&q=80&w=1200',
+                imageAlt: 'Best Pantry Storage Containers For 2026 with luxury organized kitchen storage',
+                imageTitle: 'Best Pantry Storage Containers For 2026',
+                introduction: 'Upgrading your pantry storage is the single fastest way to elevate the aesthetic and functionality of your kitchen. But with so many materials on the market, which is truly the best investment? We broke down the top contenders based on durability, aesthetic appeal, and preservation qualities.',
+                buyingGuide: 'When choosing pantry containers for a premium kitchen, prioritize airtight seals (silicone gaskets are a must), modular stacking capabilities to maximize vertical space, and materials that will not leach chemicals into your food. Glass remains the gold standard for luxury homes due to its clarity and eco-friendly properties.',
+                expertRec: 'For a magazine-ready, health-conscious modern kitchen, Borosilicate Glass Containers with Bamboo Lids offer the absolute best combination of sustainability and premium aesthetics.',
+                products: [
+                    { 
+                        name: 'Aesthetic Glass Containers w/ Bamboo Lids', 
+                        image: 'https://m.media-amazon.com/images/I/81ZrJq-FIjL.AC_SL1500.jpg',
+                        url: 'https://amzn.to/4yWLCx6',
+                        overview: 'Premium borosilicate glass paired with sustainable, airtight bamboo lids. The pinnacle of modern minimalist storage.',
+                        pros: ['Zero microplastics', 'Stunning luxury aesthetic', 'Won\'t absorb food odors/stains', 'Sustainable materials'], 
+                        cons: ['Heavier than plastic', 'Higher initial investment', 'Glass can shatter if dropped'],
+                        whoIsItFor: 'Homeowners prioritizing a premium, cohesive aesthetic and non-toxic materials.'
+                    },
+                    { 
+                        name: 'Premium Clear Acrylic Systems', 
+                        image: 'https://m.media-amazon.com/images/I/71uHhL9IqCL.AC_SL1000.jpg',
+                        url: 'https://amzn.to/4wzgO41',
+                        overview: 'Lightweight, ultra-clear plastic with pop-top airtight mechanisms. Excellent for large families.',
+                        pros: ['Shatterproof and durable', 'Very lightweight', 'Excellent modular stacking', 'Easy one-handed operation'], 
+                        cons: ['Can scratch over time', 'May dull or cloud after heavy washing', 'Made from plastics'],
+                        whoIsItFor: 'Families with young children where dropped containers are a concern.'
+                    }
+                ],
+                table: {
+                    headers: ['Feature', 'Glass & Bamboo', 'Acrylic/Plastic', 'Ceramic'],
+                    rows: [
+                        ['Aesthetic Appeal', '⭐⭐⭐⭐⭐', '⭐⭐⭐⭐', '⭐⭐⭐⭐⭐'],
+                        ['Durability (Drops)', '⭐⭐', '⭐⭐⭐⭐⭐', '⭐'],
+                        ['Airtight Seal', '⭐⭐⭐⭐', '⭐⭐⭐⭐⭐', '⭐⭐⭐'],
+                        ['Eco-Friendly', 'Yes', 'No', 'Yes']
+                    ]
+                },
+                faqs: [
+                    { q: 'Are bamboo lids truly airtight?', a: 'Yes, premium bamboo lids feature a high-quality silicone gasket that creates a vacuum seal, keeping dry goods fresh for months.' },
+                    { q: 'Can I wash glass containers in the dishwasher?', a: 'The glass bases are generally dishwasher safe, but wooden/bamboo lids should always be hand-washed and dried immediately to prevent warping.' }
+                ],
+                winner: 'Glass Containers with Bamboo Lids'
+            },
+            {
+                id: 'best-desk-organizers',
+                title: 'Best Home Office Desk Organizers',
+                description: 'Wireless charging hubs vs. traditional leather trays vs. minimalist accessories. Discover the best setup for a productive luxury office.',
+                image: 'https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1200',
+                introduction: 'A cluttered desk inevitably leads to a cluttered mind. In a modern luxury home office, every accessory should serve a dual purpose: enhancing the aesthetic while seamlessly improving your workflow. We compared the leading desk organization methods.',
+                buyingGuide: 'The modern home office demands power. Look for organizers that integrate charging capabilities to aggressively reduce cable clutter. High-quality materials like vegan leather or matte-finished metals elevate the space far better than standard plastic trays.',
+                expertRec: 'To maintain a truly minimalist and productive workspace, eliminating cables is paramount. A dedicated Wireless Charging Desk Organizer serves both form and function flawlessly.',
+                products: [
+                    { 
+                        name: 'Luxury Wireless Charging Hub', 
+                        image: 'https://m.media-amazon.com/images/I/71SQF+ZHmSL.AC_SL1500.jpg',
+                        url: 'https://www.amazon.com/dp/B07K96BMXB?tag=finalmodenhaven.netlify.app-20',
+                        overview: 'A sophisticated vegan leather tray that organizes essentials while providing 15W fast wireless charging for devices.',
+                        pros: ['Dramatically reduces cable clutter', 'Premium executive aesthetic', 'Consolidates chargers and pens', 'Anti-slip base'], 
+                        cons: ['Requires a wall outlet connection', 'Larger footprint on smaller desks'],
+                        whoIsItFor: 'Professionals who want a pristine, modern desk with their phone always charged and visible.'
+                    },
+                    { 
+                        name: 'Minimalist Monitor Stand with Drawers', 
+                        image: 'https://m.media-amazon.com/images/I/61ovYckyZEL.AC_SL1500.jpg',
+                        url: 'https://amzn.to/4fAX75Q',
+                        overview: 'Elevates your monitor for better ergonomics while hiding clutter in discreet under-stand drawers.',
+                        pros: ['Improves posture/ergonomics', 'Hides messy items out of sight', 'Creates usable space under the monitor'], 
+                        cons: ['Can look bulky', 'Does not solve device charging cable issues'],
+                        whoIsItFor: 'Those with limited desk depth needing to utilize vertical space.'
+                    }
+                ],
+                table: {
+                    headers: ['Feature', 'Charging Hub', 'Monitor Stand', 'Basic Tray'],
+                    rows: [
+                        ['Cable Management', 'Excellent', 'Poor', 'Poor'],
+                        ['Storage Space', 'Moderate', 'High', 'Low'],
+                        ['Aesthetic', 'Modern/Executive', 'Functional', 'Basic'],
+                        ['Tech Integration', 'Yes (Qi Charging)', 'No', 'No']
+                    ]
+                },
+                faqs: [
+                    { q: 'Will a wireless charging organizer charge through my phone case?', a: 'Most premium 15W chargers will successfully charge through cases up to 3-5mm thick, provided they do not contain metal or magnetic rings.' }
+                ],
+                winner: 'Luxury Wireless Charging Hub'
+            },
+            {
+                id: 'best-closet-organization',
+                title: 'Best Closet Organization Products For 2026',
+                description: 'Velvet hangers vs wooden hangers vs space-saving systems. Discover the absolute best way to maximize and beautify your wardrobe.',
+                image: 'https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&q=80&w=1200',
+                introduction: 'Your closet sets the tone for your morning routine. A disorganized, cramped closet causes immediate stress. We tested the most popular hanger systems and space-savers to see which actually deliver on the promise of a boutique-style wardrobe.',
+                buyingGuide: 'Uniformity is the secret to a luxury closet. Upgrading all your hangers to a single matching style instantly transforms the look of the space. For standard and small closets, thickness (profile) of the hanger is the most critical metric.',
+                expertRec: 'For 90% of homes, Premium Velvet Non-Slip Hangers are the definitive winner. They grip clothing perfectly and double your available space compared to wood or plastic.',
+                products: [
+                    { 
+                        name: 'Premium Velvet Non-Slip Hangers', 
+                        image: 'https://m.media-amazon.com/images/I/71Smz4CIpGL.AC_SL1500.jpg',
+                        url: 'https://www.amazon.com/dp/B00FXNAAW2?tag=finalmodenhaven.netlify.app-20',
+                        overview: 'Ultra-slim profile hangers with a soft velvet flocking that grips delicate clothing securely.',
+                        pros: ['Maximizes horizontal space (ultra-thin)', 'Prevents camisoles/silks from falling', 'Creates a uniform, high-end look', 'Highly affordable per unit'], 
+                        cons: ['Can shed slightly upon first use', 'Not suitable for hanging wet garments'],
+                        whoIsItFor: 'Anyone looking to dramatically increase closet capacity and achieve a cohesive, organized look.'
+                    },
+                    { 
+                        name: 'Luxury Solid Wood Hangers', 
+                        image: 'https://m.media-amazon.com/images/I/710VYmjy5nL.AC_SL1500.jpg',
+                        url: 'https://www.amazon.com/dp/B09PC3R2D2?tag=finalmodenhaven.netlify.app-20',
+                        overview: 'Heavy-duty wooden hangers featuring wide shoulders for preserving the shape of structured garments.',
+                        pros: ['Unmatched durability', 'Preserves shape of heavy coats and suits', 'Classic, traditional luxury aesthetic'], 
+                        cons: ['Takes up significant space on the rod', 'Expensive', 'Silky clothes may slip off'],
+                        whoIsItFor: 'Those with large walk-in closets needing to support heavy winter wear or tailored suits.'
+                    }
+                ],
+                table: {
+                    headers: ['Feature', 'Velvet Hangers', 'Wood Hangers', 'Plastic Hangers'],
+                    rows: [
+                        ['Space Saving', '⭐⭐⭐⭐⭐', '⭐', '⭐⭐⭐'],
+                        ['Grip/Non-Slip', '⭐⭐⭐⭐⭐', '⭐⭐', '⭐'],
+                        ['Durability', '⭐⭐⭐', '⭐⭐⭐⭐⭐', '⭐⭐'],
+                        ['Suit/Coat Support', '⭐⭐', '⭐⭐⭐⭐⭐', '⭐']
+                    ]
+                },
+                faqs: [
+                    { q: 'Do velvet hangers break easily?', a: 'High-quality velvet hangers are surprisingly durable and can hold up to 10lbs, though they can snap if aggressively bent, unlike flexible plastic.' },
+                    { q: 'How much space do velvet hangers really save?', a: 'Compared to standard wooden or tubular plastic hangers, velvet hangers can increase your hanging capacity by 30% to 50%.' }
+                ],
+                winner: 'Premium Velvet Non-Slip Hangers'
+            }
+        ];
+
+        const blogs = [
+            {
+                id: '25-kitchen-organization-ideas',
+                title: '25 Kitchen Organization Ideas To Create A Beautiful Modern Pantry',
+                excerpt: 'Transform your chaotic pantry into a magazine-worthy space with these smart storage solutions, zoning techniques, and luxury aesthetic hacks.',
+                image: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&q=80&w=1200',
+                date: 'Aug 1, 2026',
+                author: 'Elena Hayes',
+                authorRole: 'Senior Interior Organizer',
+                readTime: '12 min read',
+                category: 'Kitchen',
+                keywords: 'kitchen organization ideas, pantry storage ideas, minimalist kitchen',
+                content: `
+                    <p>The kitchen is the heart of the home, but a disorganized pantry can quickly turn meal prep into a stressful chore. Achieving that coveted, magazine-ready aesthetic isn't just about appearances; it’s about creating a functional, sustainable system that makes everyday life smoother. Here are our top expert-approved ideas to elevate your kitchen.</p>
+                    
+                    <h2 id="zoning">1. Master the Art of Pantry Zoning</h2>
+                    <p>Before purchasing a single container, categorize your items into specific 'zones'. Dedicate separate areas for baking supplies, breakfast items, snacks, and canned goods. This macro-organization ensures you and your family instinctively know where items belong without aimless searching.</p>
+
+                    <h2 id="glass-containers">2. Upgrade to Borosilicate Glass Storage</h2>
+                    <p>Ditch the mismatched plastic and cardboard packaging. Transferring dry goods like pasta, flour, and coffee beans into uniform glass containers instantly creates a premium look while keeping ingredients fresher.</p>
+                    
+                    <!-- Embedded Product Recommendation -->
+                    <div class="my-10 bg-brand-beige/30 p-8 rounded-2xl border border-brand-champagne/20 flex flex-col sm:flex-row gap-8 items-center shadow-sm">
+                        <img src="https://m.media-amazon.com/images/I/81ZrJq-FIjL.AC_SL1500.jpg" alt="Glass Containers" class="w-32 h-32 md:w-48 md:h-48 object-cover rounded-lg mix-blend-multiply flex-shrink-0 cursor-pointer hover:scale-105 transition-transform" onclick="window.open('https://amzn.to/4yWLCx6', '_blank')">
+                        <div>
+                            <h4 class="font-serif text-xl font-bold mb-2 text-brand-charcoal">Editor's Pick: Aesthetic Glass Pantry Containers</h4>
+                            <p class="text-sm text-gray-600 mb-4">Airtight bamboo lids with sustainable borosilicate glass. Perfect for achieving that minimalist pantry look without microplastics.</p>
+                            <div class="flex flex-wrap items-center gap-4">
+                                <a href="https://amzn.to/4yWLCx6" target="_blank" rel="nofollow noopener" class="btn-primary text-sm py-2 px-6">View on Amazon</a>
+                                <span class="text-xs text-gray-500 font-bold"><i class="ph-fill ph-star text-brand-champagne mr-1"></i> 4.8 (1,245 reviews)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 id="labels">3. Implement a Minimalist Labeling System</h2>
+                    <p>Custom labels are the finishing touch that transforms a good pantry into a luxury one. Opt for clean, sans-serif fonts on waterproof vinyl or elegant custom-printed white labels to maintain a cohesive look across all your containers.</p>
+
+                    <h2 id="faq">Frequently Asked Questions</h2>
+                    <div itemscope itemtype="https://schema.org/FAQPage" class="mt-8">
+                        <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="mb-6 bg-gray-50 p-6 rounded-xl border border-gray-100">
+                            <h4 itemprop="name" class="font-bold text-lg mb-2 text-brand-charcoal">How do I organize a deep, narrow pantry?</h4>
+                            <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                                <p itemprop="text" class="text-sm text-gray-700">Utilize deep clear bins that act like drawers, allowing you to pull out the entire bin to reach items at the back. Turntables (Lazy Susans) are also excellent for deep shelves to prevent items from getting lost.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-12 border-t border-gray-200 pt-8">Related Reading</h3>
+                    <ul class="list-none ml-0">
+                        <li><a href="#" onclick="navigateTo('reviews'); return false;" class="text-brand-champagne font-bold hover:underline"><i class="ph ph-arrow-right mr-2"></i> Best Storage Containers Detailed Review</a></li>
+                    </ul>
+                `,
+                toc: [
+                    { id: 'zoning', text: '1. Pantry Zoning' },
+                    { id: 'glass-containers', text: '2. Glass Storage' },
+                    { id: 'labels', text: '3. Minimalist Labels' },
+                    { id: 'faq', text: 'FAQ' }
+                ]
+            },
+            {
+                id: 'smart-home-gadgets',
+                title: '15 Smart Home Gadgets That Make Everyday Life Easier',
+                excerpt: 'Discover technology that blends seamlessly into your luxury decor while automating your routines and improving your quality of life.',
+                image: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&q=80&w=1200',
+                date: 'Aug 5, 2026',
+                author: 'Marcus Chen',
+                authorRole: 'Tech & Lifestyle Editor',
+                readTime: '9 min read',
+                category: 'Smart Home',
+                keywords: 'smart home gadgets, home automation, smart living',
+                content: `
+                    <p>Building a smart home isn't about filling your space with blinking lights and screens. The best smart home gadgets disappear into your decor, quietly working in the background to elevate your comfort, security, and daily routines.</p>
+                    
+                    <h2 id="lighting">1. Automated Circadian Lighting</h2>
+                    <p>Proper lighting transforms a house. Smart bulbs that adjust their color temperature throughout the day—cool white in the morning for focus, and warm amber in the evening—can drastically improve your sleep hygiene.</p>
+                    
+                    <h2 id="sleep-tech">2. Advanced Sleep Technology</h2>
+                    <p>Waking up to a blaring alarm is a jarring way to start your day. Sunrise simulation alarms gently wake you by gradually increasing room illumination, mimicking a natural dawn.</p>
+
+                    <div class="my-10 bg-brand-beige/30 p-8 rounded-2xl border border-brand-champagne/20 flex flex-col sm:flex-row gap-8 items-center shadow-sm">
+                        <img src="https://m.media-amazon.com/images/I/512f1Rz9OkL.AC_SL1080.jpg" alt="Philips SmartSleep Light" class="w-32 h-32 md:w-48 md:h-48 object-contain rounded-lg mix-blend-multiply flex-shrink-0 cursor-pointer hover:scale-105 transition-transform" onclick="window.open('https://www.amazon.com/dp/B0093162RM?tag=finalmodenhaven.netlify.app-20', '_blank')">
+                        <div>
+                            <h4 class="font-serif text-xl font-bold mb-2 text-brand-charcoal">Featured: Philips SmartSleep Connected Light</h4>
+                            <p class="text-sm text-gray-600 mb-4">Clinically proven light therapy lamp that simulates a natural sunrise to improve morning energy levels and circadian rhythms.</p>
+                            <div class="flex items-center gap-4">
+                                <a href="https://www.amazon.com/dp/B0093162RM?tag=finalmodenhaven.netlify.app-20" target="_blank" rel="nofollow noopener" class="btn-primary text-sm py-2 px-6">View on Amazon</a>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                toc: [
+                    { id: 'lighting', text: '1. Circadian Lighting' },
+                    { id: 'sleep-tech', text: '2. Sleep Technology' }
+                ]
+            },
+            {
+                id: 'luxury-home-office',
+                title: 'How To Design A Luxury Home Office That Improves Productivity',
+                excerpt: 'Elevate your work-from-home setup. A guide to ergonomic, aesthetic, and functional desk organization for the modern professional.',
+                image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&q=80&w=1200',
+                date: 'Jul 28, 2026',
+                author: 'Elena Hayes',
+                authorRole: 'Senior Interior Organizer',
+                readTime: '10 min read',
+                category: 'Home Office',
+                keywords: 'home office setup, desk organization, work from home',
+                content: `
+                    <p>Your workspace dictates your workflow. A cluttered desk leads to a cluttered mind. Designing a luxury home office is about finding the perfect balance between high-end aesthetics and uncompromising ergonomics.</p>
+                    
+                    <h2 id="cable-management">1. Ruthless Cable Management</h2>
+                    <p>Nothing ruins the look of a premium office faster than a rat's nest of cables. Invest in under-desk cable trays, sleek cable sleeves, and organizers that integrate charging to maintain a pristine, distraction-free surface.</p>
+
+                    <div class="my-10 bg-brand-beige/30 p-8 rounded-2xl border border-brand-champagne/20 flex flex-col sm:flex-row gap-8 items-center shadow-sm">
+                        <img src="https://m.media-amazon.com/images/I/71SQF+ZHmSL.AC_SL1500.jpg" alt="Wireless Organizer" class="w-32 h-32 md:w-48 md:h-48 object-cover rounded-lg mix-blend-multiply flex-shrink-0 cursor-pointer hover:scale-105 transition-transform" onclick="window.open('https://www.amazon.com/dp/B07K96BMXB?tag=finalmodenhaven.netlify.app-20', '_blank')">
+                        <div>
+                            <h4 class="font-serif text-xl font-bold mb-2 text-brand-charcoal">Upgrade: Luxury Wireless Charging Organizer</h4>
+                            <p class="text-sm text-gray-600 mb-4">Declutter your pens and essentials while fast-charging your smartphone with this premium vegan leather hub.</p>
+                            <div class="flex items-center gap-4">
+                                <a href="https://www.amazon.com/dp/B07K96BMXB?tag=finalmodenhaven.netlify.app-20" target="_blank" rel="nofollow noopener" class="btn-primary text-sm py-2 px-6">View on Amazon</a>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                toc: [
+                    { id: 'cable-management', text: 'Cable Management' }
+                ]
+            },
+            {
+                id: 'small-bedroom-organization',
+                title: 'Small Bedroom Organization Ideas For A Calm, Clutter-Free Space',
+                excerpt: 'Maximize your square footage without sacrificing style. Learn how to turn a cramped bedroom into a serene luxury retreat.',
+                image: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&q=80&w=1200',
+                date: 'Jul 15, 2026',
+                author: 'Sarah Jenkins',
+                authorRole: 'Minimalist Design Expert',
+                readTime: '8 min read',
+                category: 'Bedroom',
+                keywords: 'bedroom storage ideas, small bedroom organization',
+                content: `
+                    <p>Your bedroom should be your sanctuary. When space is limited, every item must serve a purpose and have a designated home to maintain a peaceful environment.</p>
+                    
+                    <h2 id="closets">1. Overhaul Your Closet Space</h2>
+                    <p>The fastest way to instantly double your closet space is by upgrading your hangers. Getting rid of bulky plastic and wood in favor of slim velvet hangers not only saves space but creates a uniform, boutique-like appearance.</p>
+
+                    <div class="my-10 bg-brand-beige/30 p-8 rounded-2xl border border-brand-champagne/20 flex flex-col sm:flex-row gap-8 items-center shadow-sm">
+                        <img src="https://m.media-amazon.com/images/I/71Smz4CIpGL.AC_SL1500.jpg" alt="Velvet Hangers" class="w-32 h-32 md:w-48 md:h-48 object-cover rounded-lg mix-blend-multiply flex-shrink-0 cursor-pointer hover:scale-105 transition-transform" onclick="window.open('https://www.amazon.com/dp/B00FXNAAW2?tag=finalmodenhaven.netlify.app-20', '_blank')">
+                        <div>
+                            <h4 class="font-serif text-xl font-bold mb-2 text-brand-charcoal">Must-Have: Premium Velvet Non-Slip Hangers</h4>
+                            <p class="text-sm text-gray-600 mb-4">Instantly maximize closet capacity and keep delicate garments secure with an elegant velvet finish.</p>
+                            <div class="flex items-center gap-4">
+                                <a href="https://www.amazon.com/dp/B00FXNAAW2?tag=finalmodenhaven.netlify.app-20" target="_blank" rel="nofollow noopener" class="btn-primary text-sm py-2 px-6">View on Amazon</a>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                toc: [
+                    { id: 'closets', text: 'Closet Optimization' }
+                ]
+            }
+        ];
+
+        // --- RENDER FUNCTIONS ---
+
+        function renderStars(rating) {
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            let starsHtml = '';
+            for(let i=0; i<fullStars; i++) starsHtml += '<i class="ph-fill ph-star text-brand-champagne"></i>';
+            if(halfStar) starsHtml += '<i class="ph-fill ph-star-half text-brand-champagne"></i>';
+            const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+            for(let i=0; i<emptyStars; i++) starsHtml += '<i class="ph ph-star text-brand-champagne"></i>';
+            return starsHtml;
+        }
+
+        function populateCategories() {
+            const container = document.getElementById('category-cards-container');
+            const fullContainer = document.getElementById('full-categories-container');
+            const footerContainer = document.getElementById('footer-categories');
+            
+            let html = '';
+            let footerHtml = '';
+            
+            categories.forEach(cat => {
+                const card = `
+                    <div class="group cursor-pointer rounded-xl overflow-hidden shadow-premium hover:shadow-premium-hover transition-all duration-300 bg-white border border-gray-50 flex flex-col h-full fade-in relative" onclick="window.open('${cat.link}', '_blank')">
+                        <div class="h-64 overflow-hidden relative">
+                            <img src="${cat.img}" alt="${cat.name}" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <h3 class="absolute bottom-4 left-6 text-2xl font-serif font-bold text-white z-10">${cat.name}</h3>
+                            <!-- Pinterest Save Button -->
+                            <a href="https://pinterest.com/pin/create/button/?url=https://modernhavenliving.com&media=${cat.img}&description=${cat.name}" target="_blank" class="pin-overlay absolute top-4 right-4 bg-red-600 text-white rounded-full p-2 hover:bg-red-700 transition z-20" aria-label="Save to Pinterest" onclick="event.stopPropagation();">
+                                <i class="ph-fill ph-pinterest-logo text-xl"></i>
+                            </a>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <p class="text-gray-600 text-sm mb-6 flex-grow">${cat.desc}</p>
+                            <span class="inline-flex items-center text-sm font-semibold text-brand-champagne group-hover:text-brand-charcoal transition-colors">
+                                Shop Category on Amazon <i class="ph ph-arrow-right ml-2"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+                html += card;
+                footerHtml += `<li><a href="#" onclick="window.open('${cat.link}', '_blank'); return false;" class="text-gray-400 hover:text-white transition text-sm">${cat.name}</a></li>`;
+            });
+
+            if(container) container.innerHTML = html;
+            if(fullContainer) fullContainer.innerHTML = html;
+            if(footerContainer) footerContainer.innerHTML = footerHtml;
+        }
+
+        function populateFeaturedProducts() {
+            const container = document.getElementById('featured-products-container');
+            if(!container) return;
+            
+            const featured = products.filter(p => p.featured).slice(0, 2);
+            let html = '';
+            
+            featured.forEach(prod => {
+                html += `
+                    <div class="bg-white rounded-xl overflow-hidden shadow-premium flex flex-col lg:flex-row hover:shadow-premium-hover transition-shadow duration-300">
+                        <div class="lg:w-2/5 h-64 lg:h-auto relative bg-gray-100 group cursor-pointer" onclick="window.open('${prod.url}', '_blank')">
+                            <img src="${prod.mainImage}" alt="${prod.name}" class="w-full h-full object-contain p-4 mix-blend-multiply hover:scale-105 transition-transform duration-500" loading="lazy">
+                             <!-- Pinterest Save -->
+                            <a href="#" class="pin-overlay absolute top-4 left-4 bg-red-600 text-white rounded-full p-2 hover:bg-red-700 transition z-20" aria-label="Save to Pinterest" onclick="event.stopPropagation();">
+                                <i class="ph-fill ph-pinterest-logo text-lg"></i>
+                            </a>
+                        </div>
+                        <div class="lg:w-3/5 p-8 flex flex-col justify-center">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-champagne bg-brand-champagne/10 px-2 py-1 rounded">Top Rated</span>
+                                <div class="flex text-sm">${renderStars(prod.rating)} <span class="text-gray-500 ml-1 text-xs">(${prod.reviews})</span></div>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-brand-charcoal mb-3 line-clamp-2 hover:text-brand-champagne transition cursor-pointer" onclick="viewProduct('${prod.id}')">${prod.name}</h3>
+                            <p class="text-gray-600 text-sm mb-6 line-clamp-3">${prod.shortDesc}</p>
+                            
+                            <div class="flex flex-col sm:flex-row gap-3 mt-auto">
+                                <button onclick="viewProduct('${prod.id}')" class="btn-secondary flex-1 text-sm py-2">Read Review</button>
+                                <a href="${prod.url}" target="_blank" rel="nofollow noopener" class="btn-amazon flex-1 text-sm py-2">
+                                    <i class="ph-fill ph-shopping-cart mr-2"></i> Check Price
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function populateAllReviews() {
+            const container = document.getElementById('reviews-list-container');
+            if(!container) return;
+            
+            let html = '';
+            products.forEach(prod => {
+                html += `
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex flex-col md:flex-row transition hover:shadow-lg">
+                        <div class="md:w-1/3 p-8 bg-gray-50 flex items-center justify-center relative cursor-pointer group" onclick="window.open('${prod.url}', '_blank')">
+                            <img src="${prod.mainImage}" alt="${prod.name}" class="max-h-64 object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        </div>
+                        <div class="md:w-2/3 p-8 lg:p-12 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-brand-champagne">${categories.find(c=>c.id===prod.category)?.name || 'Product'}</span>
+                                    <div class="flex items-center text-sm">${renderStars(prod.rating)}</div>
+                                </div>
+                                <h2 class="font-serif text-3xl font-bold text-brand-charcoal mb-4 cursor-pointer hover:text-brand-champagne transition" onclick="viewProduct('${prod.id}')">${prod.name}</h2>
+                                <p class="text-gray-600 mb-6 leading-relaxed">${prod.fullDesc.substring(0, 150)}...</p>
+                                
+                                <div class="mb-6">
+                                    <strong class="text-sm text-brand-charcoal block mb-2">Key Benefits:</strong>
+                                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        ${prod.benefits.slice(0,4).map(b => `<li class="text-sm text-gray-600 flex items-center"><i class="ph ph-check-circle text-green-500 mr-2"></i>${b}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-100">
+                                <a href="${prod.url}" target="_blank" rel="nofollow noopener" class="btn-amazon sm:w-auto px-8">View on Amazon</a>
+                                <button onclick="viewProduct('${prod.id}')" class="text-brand-charcoal font-medium hover:text-brand-champagne transition underline underline-offset-4 decoration-2 decoration-brand-champagne/30">Read Full Review</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+        
+        function viewProduct(id) {
+            // ... (keep existing function) ...
+        }
+
+        function populateComparisons() {
+            const container = document.getElementById('comparisons-list-container');
+            if(!container) return;
+            let html = '';
+            
+            comparisons.forEach(comp => {
+                // Generate mini product gallery thumbnails
+                let galleryHtml = comp.products.map(p => `
+                    <div class="w-14 h-14 bg-white rounded-lg p-1 shadow-md border border-gray-100 hidden sm:block">
+                        <img src="${p.image}" class="w-full h-full object-contain" alt="${p.name}">
+                    </div>
+                `).join('');
+
+                html += `
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col group hover:shadow-premium transition-all duration-300">
+                        <div class="relative h-64 overflow-hidden cursor-pointer" onclick="viewComparison('${comp.id}')">
+                            <img src="${comp.image}" alt="${comp.imageAlt || comp.title}" title="${comp.imageTitle || comp.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                            
+                            <!-- Winner Badge Overlay -->
+                            <div class="absolute top-4 left-4 bg-brand-champagne text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center">
+                                <i class="ph-fill ph-trophy mr-1.5"></i> Buying Guide
+                            </div>
+                            
+                            <!-- Product Previews -->
+                            <div class="absolute bottom-4 right-4 flex gap-2 z-10">
+                                ${galleryHtml}
+                            </div>
+                        </div>
+                        
+                        <div class="p-8 flex flex-col flex-grow">
+                            <h3 class="font-serif text-2xl font-bold text-brand-charcoal mb-3 group-hover:text-brand-champagne transition-colors cursor-pointer" onclick="viewComparison('${comp.id}')">${comp.title}</h3>
+                            <p class="text-gray-600 text-sm mb-6 flex-grow leading-relaxed">${comp.description}</p>
+                            
+                            <div class="bg-gray-50 rounded-xl p-4 mb-6 border border-gray-100">
+                                <span class="text-xs font-bold text-brand-charcoal uppercase tracking-wider mb-2 block border-b border-gray-200 pb-2">Top Contenders Tested:</span>
+                                <ul class="text-sm text-gray-600 space-y-1.5">
+                                    ${comp.products.map(p => `<li class="flex items-center"><i class="ph-bold ph-check text-brand-champagne mr-2"></i> ${p.name}</li>`).join('')}
+                                </ul>
+                            </div>
+                            
+                            <button class="w-full btn-secondary py-3 flex items-center justify-center group-hover:bg-brand-charcoal group-hover:text-white" onclick="viewComparison('${comp.id}')">
+                                Read Full Comparison <i class="ph-bold ph-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function viewComparison(id) {
+            const comp = comparisons.find(c => c.id === id);
+            if(!comp) return;
+
+            const container = document.getElementById('single-comparison-content');
+            
+            // Build Contenders HTML
+            let contendersHtml = comp.products.map((p, index) => `
+                <div class="bg-white p-8 lg:p-10 rounded-3xl shadow-sm border border-gray-100 flex flex-col md:flex-row gap-8 lg:gap-12 mb-10 relative overflow-hidden group">
+                    <!-- Rank Badge -->
+                    <div class="absolute top-0 left-0 bg-brand-charcoal text-white font-serif font-bold w-12 h-12 flex items-center justify-center rounded-br-2xl text-xl z-10 shadow-sm">
+                        #${index + 1}
+                    </div>
+                    
+                    <div class="md:w-1/3 flex flex-col items-center justify-center relative pt-8">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-56 object-contain mix-blend-multiply mb-6 group-hover:scale-105 transition-transform duration-500 cursor-pointer" onclick="window.open('${p.url}', '_blank')">
+                        <a href="${p.url}" target="_blank" rel="nofollow noopener" class="btn-amazon w-full py-3 shadow-md hover:-translate-y-1 transition-transform">Check Price on Amazon</a>
+                    </div>
+                    
+                    <div class="md:w-2/3 flex flex-col justify-center">
+                        <h4 class="font-serif text-3xl font-bold text-brand-charcoal mb-4">${p.name}</h4>
+                        <p class="text-gray-600 mb-6 leading-relaxed">${p.overview}</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                            <div class="bg-green-50/50 p-5 rounded-2xl border border-green-100">
+                                <strong class="text-green-800 text-sm font-bold flex items-center mb-3"><i class="ph-fill ph-thumbs-up mr-2 text-lg"></i> Pros</strong>
+                                <ul class="text-sm text-green-900 space-y-2">
+                                    ${p.pros.map(pr => `<li class="flex items-start"><span class="mr-2 mt-0.5">•</span> <span>${pr}</span></li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="bg-red-50/50 p-5 rounded-2xl border border-red-100">
+                                <strong class="text-red-800 text-sm font-bold flex items-center mb-3"><i class="ph-fill ph-thumbs-down mr-2 text-lg"></i> Cons</strong>
+                                <ul class="text-sm text-red-900 space-y-2">
+                                    ${p.cons.map(co => `<li class="flex items-start"><span class="mr-2 mt-0.5">•</span> <span>${co}</span></li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-auto bg-gray-50 p-4 rounded-xl border border-gray-100 flex items-start">
+                            <i class="ph-fill ph-target text-brand-champagne text-xl mr-3 mt-0.5"></i>
+                            <div>
+                                <strong class="text-brand-charcoal text-sm block mb-1">Who Should Buy This:</strong> 
+                                <span class="text-sm text-gray-600">${p.whoIsItFor}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Build Table HTML
+            let tableHeaders = comp.table.headers.map((h, i) => `<th class="p-4 lg:p-6 text-left font-serif text-lg bg-brand-charcoal text-white ${i===0?'rounded-tl-2xl':''} ${i===comp.table.headers.length-1?'rounded-tr-2xl':''} border-r border-white/10 last:border-0">${h}</th>`).join('');
+            let tableRows = comp.table.rows.map(row => `
+                <tr class="border-b border-gray-200 last:border-0 hover:bg-gray-50 transition-colors">
+                    ${row.map((cell, i) => `<td class="p-4 lg:p-6 text-sm md:text-base ${i===0 ? 'font-bold text-brand-charcoal bg-white' : 'text-gray-600'} border-r border-gray-100 last:border-0">${cell}</td>`).join('')}
+                </tr>
+            `).join('');
+
+            // Build FAQ HTML
+            let faqHtml = comp.faqs.map(faq => `
+                <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" class="mb-4 bg-white p-6 md:p-8 rounded-2xl border border-gray-100 shadow-sm">
+                    <h4 itemprop="name" class="font-bold text-lg text-brand-charcoal mb-3 flex items-start"><i class="ph-fill ph-question text-brand-champagne mr-3 mt-1 text-xl"></i> ${faq.q}</h4>
+                    <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <p itemprop="text" class="text-gray-600 leading-relaxed ml-8">${faq.a}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Compile Full View
+            container.innerHTML = `
+                <!-- Breadcrumbs -->
+                <div class="bg-white py-4 border-b border-gray-200">
+                    <div class="container mx-auto px-6 lg:px-12">
+                        <div class="flex items-center text-sm text-gray-500 space-x-2">
+                            <a href="#" onclick="navigateTo('home'); return false;" class="hover:text-brand-charcoal transition">Home</a>
+                            <span>/</span>
+                            <a href="#" onclick="navigateTo('comparisons'); return false;" class="hover:text-brand-charcoal transition">Comparisons</a>
+                            <span>/</span>
+                            <span class="text-brand-charcoal font-medium truncate">${comp.title}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guide Hero -->
+                <div class="bg-brand-charcoal text-white py-20 relative overflow-hidden">
+                    <div class="absolute inset-0 z-0 opacity-20">
+                        <img src="${comp.image}" alt="${comp.imageAlt || comp.title}" title="${comp.imageTitle || comp.title}" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <div class="container mx-auto px-6 lg:px-12 relative z-10 max-w-4xl text-center fade-in">
+                        <span class="inline-flex items-center gap-2 bg-brand-champagne/20 text-brand-champagne border border-brand-champagne/50 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6">
+                            <i class="ph-fill ph-scales text-lg"></i> Official Buying Guide
+                        </span>
+                        <h1 class="font-serif text-4xl lg:text-6xl font-bold mb-6 leading-tight">${comp.title}</h1>
+                        <p class="text-xl text-gray-300 leading-relaxed">${comp.description}</p>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="container mx-auto px-6 lg:px-12 py-16 max-w-5xl">
+                    
+                    <!-- Intro & Winner Snippet -->
+                    <div class="bg-white p-8 lg:p-12 rounded-3xl shadow-premium mb-16 -mt-32 relative z-20 border border-gray-100">
+                        <div class="prose max-w-none text-gray-700 text-lg leading-relaxed mb-10">
+                            <p>${comp.introduction}</p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-brand-beige to-white p-8 rounded-2xl border border-brand-champagne/30 flex flex-col md:flex-row items-center gap-8">
+                            <div class="w-20 h-20 rounded-full bg-brand-champagne flex items-center justify-center flex-shrink-0 shadow-lg shadow-brand-champagne/40">
+                                <i class="ph-fill ph-trophy text-4xl text-white"></i>
+                            </div>
+                            <div>
+                                <span class="text-sm font-bold text-brand-champagne uppercase tracking-widest block mb-2">Overall Winner</span>
+                                <h3 class="font-serif text-2xl font-bold text-brand-charcoal mb-2">${comp.winner}</h3>
+                                <p class="text-gray-600 text-sm leading-relaxed">${comp.expertRec}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products -->
+                    <h2 class="font-serif text-4xl font-bold text-brand-charcoal mb-8 flex items-center"><i class="ph-fill ph-magnifying-glass text-brand-champagne mr-4"></i> The Contenders</h2>
+                    ${contendersHtml}
+
+                    <!-- Comparison Table -->
+                    <h2 class="font-serif text-4xl font-bold text-brand-charcoal mb-8 mt-20 flex items-center"><i class="ph-fill ph-table text-brand-champagne mr-4"></i> Feature Comparison</h2>
+                    <div class="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-x-auto mb-20">
+                        <table class="w-full text-left border-collapse min-w-[600px]">
+                            <thead><tr>${tableHeaders}</tr></thead>
+                            <tbody>${tableRows}</tbody>
+                        </table>
+                    </div>
+
+                    <!-- Buying Guide -->
+                    <div class="bg-brand-charcoal text-white p-10 lg:p-16 rounded-3xl mb-20 shadow-premium relative overflow-hidden">
+                        <div class="absolute -top-10 -right-10 opacity-10 rotate-12 pointer-events-none">
+                            <i class="ph-fill ph-book-open text-9xl"></i>
+                        </div>
+                        <h2 class="font-serif text-4xl font-bold mb-6 relative z-10">How To Choose</h2>
+                        <p class="text-lg text-gray-300 leading-relaxed relative z-10">${comp.buyingGuide}</p>
+                    </div>
+
+                    <!-- FAQ -->
+                    <h2 class="font-serif text-4xl font-bold text-brand-charcoal mb-8 mt-20 flex items-center"><i class="ph-fill ph-chat-circle-text text-brand-champagne mr-4"></i> Frequently Asked Questions</h2>
+                    <div itemscope itemtype="https://schema.org/FAQPage">
+                        ${faqHtml}
+                    </div>
+                </div>
+            `;
+            
+            // Scroll to top and show section
+            window.scrollTo(0,0);
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('page-single-comparison').classList.add('active');
+        }
+
+        function populateBlogs(isHome = false) {
+            const containerId = isHome ? 'latest-blogs-container' : 'full-blog-list-container';
+            const container = document.getElementById(containerId);
+            if(!container) return;
+            
+            let html = '';
+            // Show up to 3 on home page
+            const displayBlogs = isHome ? blogs.slice(0, 3) : blogs;
+
+            displayBlogs.forEach(blog => {
+                html += `
+                    <article class="group flex flex-col h-full bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-premium transition-all duration-300 border border-gray-50">
+                        <div class="h-64 overflow-hidden relative cursor-pointer" onclick="viewBlog('${blog.id}')">
+                            <img src="${blog.image}" alt="${blog.title}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                             <a href="https://pinterest.com/pin/create/button/?url=https://modernhavenliving.com&media=${blog.image}&description=${blog.title}" target="_blank" class="pin-overlay absolute top-4 right-4 bg-red-600 text-white rounded-full p-2 hover:bg-red-700 transition z-20" aria-label="Save to Pinterest" onclick="event.stopPropagation();">
+                                <i class="ph-fill ph-pinterest-logo text-lg"></i>
+                            </a>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-champagne bg-brand-champagne/10 px-3 py-1 rounded-full">${blog.category}</span>
+                                <span class="text-xs text-gray-500 flex items-center"><i class="ph ph-clock mr-1 text-brand-champagne"></i> ${blog.readTime}</span>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-brand-charcoal mb-3 group-hover:text-brand-champagne transition-colors line-clamp-2 cursor-pointer" onclick="viewBlog('${blog.id}')">${blog.title}</h3>
+                            <p class="text-gray-600 text-sm mb-6 line-clamp-3 flex-grow leading-relaxed">${blog.excerpt}</p>
+                            
+                            <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-100">
+                                <span class="text-xs text-gray-400 font-medium">${blog.date}</span>
+                                <button onclick="viewBlog('${blog.id}')" class="inline-flex items-center text-sm font-bold text-brand-charcoal group-hover:text-brand-champagne transition">
+                                    Read Article <i class="ph-bold ph-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function viewBlog(id) {
+            const blog = blogs.find(b => b.id === id);
+            if(!blog) return;
+            
+            const container = document.getElementById('single-blog-content');
+            
+            // Build Table of Contents
+            let tocHtml = '';
+            if(blog.toc && blog.toc.length > 0) {
+                tocHtml = `
+                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-100 sticky top-24 mb-10 hidden lg:block">
+                        <h4 class="font-bold text-brand-charcoal mb-4 flex items-center"><i class="ph-bold ph-list-dashes mr-2 text-brand-champagne"></i> Table of Contents</h4>
+                        <nav>
+                            ${blog.toc.map(item => `<a href="#${item.id}" class="toc-link">${item.text}</a>`).join('')}
+                        </nav>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <!-- Breadcrumbs -->
+                <div class="bg-gray-50 py-4 border-b border-gray-200">
+                    <div class="container mx-auto px-6 lg:px-12">
+                        <div class="flex items-center text-sm text-gray-500 space-x-2">
+                            <a href="#" onclick="navigateTo('home'); return false;" class="hover:text-brand-charcoal transition">Home</a>
+                            <span>/</span>
+                            <a href="#" onclick="navigateTo('blog'); return false;" class="hover:text-brand-charcoal transition">Journal</a>
+                            <span>/</span>
+                            <span class="text-brand-charcoal font-medium truncate">${blog.title}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Article Header -->
+                <div class="container mx-auto px-6 lg:px-12 py-12 lg:py-20 max-w-5xl text-center fade-in">
+                    <span class="text-sm font-bold uppercase tracking-wider text-brand-champagne mb-4 block">${blog.category}</span>
+                    <h1 class="font-serif text-4xl lg:text-6xl font-bold text-brand-charcoal mb-6 leading-tight">${blog.title}</h1>
+                    <div class="flex flex-wrap justify-center items-center gap-6 text-sm text-gray-500">
+                        <span class="flex items-center"><i class="ph-fill ph-user-circle mr-2 text-xl text-gray-400"></i> By ${blog.author}</span>
+                        <span class="flex items-center"><i class="ph ph-calendar-blank mr-2 text-lg text-brand-champagne"></i> ${blog.date}</span>
+                        <span class="flex items-center"><i class="ph ph-clock mr-2 text-lg text-brand-champagne"></i> ${blog.readTime}</span>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="w-full max-w-6xl mx-auto px-6 lg:px-12 mb-16 relative fade-in stagger-1">
+                    <img src="${blog.image}" alt="${blog.title}" class="w-full h-[50vh] md:h-[70vh] object-cover rounded-2xl shadow-lg">
+                    <!-- Pinterest Save Button -->
+                    <a href="https://pinterest.com/pin/create/button/?url=https://modernhavenliving.com&media=${blog.image}&description=${blog.title}" target="_blank" class="absolute top-8 right-12 md:right-16 bg-[#E60023] text-white rounded-full p-3 hover:bg-red-700 transition shadow-lg flex items-center gap-2" aria-label="Save to Pinterest">
+                        <i class="ph-fill ph-pinterest-logo text-xl"></i> <span class="font-bold text-sm hidden sm:inline">Save</span>
+                    </a>
+                </div>
+
+                <!-- Article Body & Sidebar -->
+                <div class="container mx-auto px-6 lg:px-12 max-w-6xl flex flex-col lg:flex-row gap-16 pb-20">
+                    
+                    <!-- Main Content -->
+                    <article class="lg:w-2/3 article-content" itemscope itemtype="https://schema.org/Article">
+                        <meta itemprop="headline" content="${blog.title}">
+                        <meta itemprop="author" content="${blog.author}">
+                        <meta itemprop="datePublished" content="${blog.date}">
+                        <meta itemprop="image" content="${blog.image}">
+                        
+                        ${blog.content}
+
+                        <!-- Social Share -->
+                        <div class="mt-12 pt-8 border-t border-gray-200 flex items-center justify-between">
+                            <span class="font-bold text-brand-charcoal">Share this article:</span>
+                            <div class="flex gap-4">
+                                <button class="w-10 h-10 rounded-full bg-[#1877F2] text-white flex items-center justify-center hover:opacity-80 transition" aria-label="Share on Facebook"><i class="ph-fill ph-facebook-logo text-xl"></i></button>
+                                <button class="w-10 h-10 rounded-full bg-[#1DA1F2] text-white flex items-center justify-center hover:opacity-80 transition" aria-label="Share on Twitter"><i class="ph-fill ph-twitter-logo text-xl"></i></button>
+                                <a href="https://pinterest.com/pin/create/button/?url=https://modernhavenliving.com&media=${blog.image}&description=${blog.title}" target="_blank" class="w-10 h-10 rounded-full bg-[#E60023] text-white flex items-center justify-center hover:opacity-80 transition" aria-label="Share on Pinterest"><i class="ph-fill ph-pinterest-logo text-xl"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Author Box -->
+                        <div class="mt-12 bg-brand-beige p-8 rounded-xl flex items-center gap-6 border border-gray-200">
+                            <div class="w-20 h-20 rounded-full bg-gray-300 flex-shrink-0 overflow-hidden border-2 border-white shadow-sm">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150" alt="${blog.author}" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-charcoal text-lg">${blog.author}</h4>
+                                <p class="text-brand-champagne text-sm font-medium mb-2 uppercase tracking-wide">${blog.authorRole}</p>
+                                <p class="text-sm text-gray-600 leading-relaxed">Expert in luxury home organization and minimalist design. Passionate about helping you create a serene, functional living space.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Sidebar -->
+                    <aside class="lg:w-1/3">
+                        ${tocHtml}
+                        
+                        <!-- Newsletter Widget -->
+                        <div class="bg-brand-charcoal text-white p-8 rounded-xl shadow-lg mb-10 text-center sticky top-24">
+                            <div class="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-6">
+                                <i class="ph-light ph-envelope-simple-open text-3xl text-brand-champagne"></i>
+                            </div>
+                            <h4 class="font-serif text-2xl font-bold mb-3">Join The List</h4>
+                            <p class="text-gray-300 text-sm mb-6 leading-relaxed">Get our best organization tips and exclusive premium product deals delivered to your inbox.</p>
+                            <form onsubmit="event.preventDefault(); alert('Subscribed to Modern Haven Weekly!');" class="space-y-3">
+                                <input type="email" placeholder="Your Email Address" required class="w-full px-4 py-3 rounded bg-white/5 border border-white/20 text-white text-sm focus:outline-none focus:border-brand-champagne placeholder-gray-400">
+                                <button type="submit" class="w-full bg-brand-champagne text-brand-charcoal font-bold py-3 rounded hover:bg-white transition-colors">Subscribe Now</button>
+                            </form>
+                            <p class="text-xs text-gray-500 mt-4">We respect your privacy. Unsubscribe at any time.</p>
+                        </div>
+                    </aside>
+                </div>
+            `;
+            
+            // Scroll to top and show section
+            window.scrollTo(0,0);
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('page-single-blog').classList.add('active');
+        }
+
+        function scrollToFeatured() {
+            const target = document.getElementById('home-featured-products');
+            if(target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function populateWishlists() {
+            const container = document.getElementById('wishlists-container');
+            if(!container) return;
+            
+            let html = '';
+            categories.forEach(cat => {
+                html += `
+                    <div class="bg-white rounded-xl p-8 text-center shadow-sm border border-gray-100 hover:shadow-lg transition group flex flex-col items-center">
+                        <div class="w-16 h-16 bg-brand-beige rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-champagne transition-colors">
+                             <i class="ph-light ph-shopping-bag text-3xl text-brand-charcoal group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-brand-charcoal mb-2">${cat.name}</h3>
+                        <p class="text-sm text-gray-500 mb-8">${cat.desc}</p>
+                        <a href="${cat.link}" target="_blank" rel="nofollow noopener" class="mt-auto btn-secondary w-full group-hover:bg-brand-charcoal group-hover:text-white">Shop Idea List</a>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // --- NAVIGATION & INIT ---
+
+        function navigateTo(pageId) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.dataset.nav === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Show target section
+            let targetSection = document.getElementById(`page-${pageId}`);
+            if(targetSection) {
+                targetSection.classList.add('active');
+            } else {
+                // Fallback to home
+                document.getElementById('page-home').classList.add('active');
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // Update Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            populateCategories();
+            populateFeaturedProducts();
+            populateAllReviews();
+            populateComparisons();
+            populateBlogs(true);  // Home page blogs
+            populateBlogs(false); // Full blog page
+            populateWishlists();
+            
+            // Intersection Observer for scroll animations (fade-in)
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // Apply fade-in to elements not initially in viewport
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in').forEach(el => {
+                    // Slight hack to pause animation until scrolled into view, except for those above fold
+                    if(el.getBoundingClientRect().top > window.innerHeight) {
+                        el.style.animationPlayState = 'paused';
+                        observer.observe(el);
+                    }
+                });
+            }, 100);
+        });
+
+    </script>
+</body>
+</html>
